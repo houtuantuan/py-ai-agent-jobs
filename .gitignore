@@ -1,0 +1,15 @@
+# Python-Umgebung
+.venv/
+venv/
+
+# Python-Cache und Bytecode
+__pycache__/
+*.py[cod]
+
+# Lokale Geheimnisse, falls verwendet
+.env
+.env.*
+!.env.example
+
+# macOS
+.DS_Store

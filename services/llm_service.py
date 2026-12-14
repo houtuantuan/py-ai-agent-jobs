@@ -27,7 +27,7 @@ async def analyze_job(description: str) -> JobAnalysis:
     for attempt in range(3):
         try:
             response = await client.aio.models.generate_content(
-                model="gemini-3.1-flash-lite",
+                model="gemini-3.5-flash-lite",
                 contents=description,
                 config={
                     "system_instruction": SYSTEM_INSTRUCTION,

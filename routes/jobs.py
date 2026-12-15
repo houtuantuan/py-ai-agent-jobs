@@ -13,6 +13,7 @@ from services.external_job_service import fetch_all_jobs, fetch_with_retry
 import httpx
 from services.llm_service import analyze_job
 from services.llm_service import calculate_match
+from utils.helpers import get_ungrouped_skills, match_skill_groups
 
 router = APIRouter(prefix="/jobs", tags=["jobs"])
 
@@ -56,5 +57,9 @@ async def analyze_job_description(data: JobAnalysisRequest) -> JobAnalysis:
 @router.post("/match", response_model=JobMatchResult)
 async def match_jobs(data: JobMatchRequest) -> JobMatchResult:
     analysis = await analyze_job(data.description)
-    match_result = calculate_match(analysis.skills, data.my_skills)
+    groups = analysis.requirement_skill_groups
+
+    ungroup_result = get_ungrouped_skills(analysis.skills, groups)
+    match_result = calculate_match(ungroup_result, data.my_skills, groups)
+
     return JobMatchResult(analysis=analysis, **match_result)

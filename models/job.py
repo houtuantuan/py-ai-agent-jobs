@@ -1,4 +1,5 @@
 from pydantic import BaseModel, Field
+from datetime import datetime
 
 
 class SkillRequirement(BaseModel):
@@ -44,3 +45,9 @@ class JobMatchResult(BaseModel):
 class JobMatchRequest(BaseModel):
     description: str = Field(min_length=20)
     my_skills: list[str]
+
+
+class ApplicationStatus(BaseModel):
+    title: str
+    status: str
+    applied_at: datetime | None = None
